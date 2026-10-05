@@ -1,13 +1,36 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { TanuloComponent } from './tanulo/tanulo.component';
 
 @Component({
+  imports: [TanuloComponent],
   selector: 'app-osztaly',
-  imports: [],
-  templateUrl: './osztaly.component.html',
   styleUrl: './osztaly.component.scss',
+  templateUrl: './osztaly.component.html',
 })
 export class OsztalyComponent {
-  @Input() class:string="";
-  @Input() classmaster:string="";
-  @Input() students=[];
+  @Input() osztaly!:{
+    nev: string,
+    ofi: string,
+    tanulok: {
+      nev: string,
+      jegyek: number[],
+      hianyzik: boolean
+    }[]
+  };
+
+  jegyBeirva(tanulo:{
+    nev: string,
+    jegyek: number[],
+    hianyzik: boolean
+  }, jegy:number) {
+    tanulo.jegyek.push(jegy);
+  }
+
+  hianyzasModosit(tanulo:{
+    nev: string,
+    jegyek: number[],
+    hianyzik: boolean
+  }) {
+    tanulo.hianyzik=!tanulo.hianyzik;
+  }
 }

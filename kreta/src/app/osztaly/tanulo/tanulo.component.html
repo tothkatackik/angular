@@ -1,0 +1,20 @@
+<div [class.szurke]="tanulo.hianyzik">
+    Név: {{tanulo.nev}}
+
+    @if (!tanulo.hianyzik) {
+        <input type="number" [(ngModel)]="ujJegy">
+        <input type="button" value="Jegy mentése" (click)="jegyMentese()">
+    }
+
+    @if (tanulo.hianyzik) {
+        <p>Igazolatlan hiányzás</p>
+    }
+
+    Átlag: {{atlag()}}
+    Jegyek: {{tanulo.jegyek}}
+
+    @if (atlag()>0 && atlag()<2) {
+        <p class="piros">Bukásra áll</p>
+    }
+    <input type="button" value="Hiányzás módosítása" (click)="hianyzasValtozik()">
+</div>

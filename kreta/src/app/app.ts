@@ -1,16 +1,37 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { TanuloComponent } from './tanulo/tanulo.component';
 import { OsztalyComponent } from './osztaly/osztaly.component';
 
 @Component({
+  imports: [OsztalyComponent],
   selector: 'app-root',
-  imports: [TanuloComponent, OsztalyComponent],
+  styleUrl: './app.scss',
   templateUrl: './app.html',
-  styleUrl: './app.scss'
 })
 export class App {
   protected readonly title = signal('kreta');
 
-  
+  osztalyok:{nev: string,
+    ofi: string,
+    tanulok: {
+      nev: string,
+      jegyek: number[],
+      hianyzik: boolean
+    }[]
+  }[]= [
+    {
+      nev: "13.c",
+      ofi: "Tótin",
+      tanulok:[{
+        nev: "Kata",
+        jegyek: [5,5,5,5,5,5],
+        hianyzik: true
+      },
+      {
+        nev: "Ricsi",
+        jegyek: [5,5,5,5,5,5,5,5,5,5],
+        hianyzik: false
+      }]
+      
+    }
+  ]
 }
