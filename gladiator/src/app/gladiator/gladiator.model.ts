@@ -1,0 +1,12 @@
+export interface Gladiator {
+    id: number,
+    nev: string,
+    hp: number,
+    tamadas: number
+}
+
+export interface eredmeny {
+    winner: Gladiator,
+    loser: Gladiator,
+    choice: boolean
+}

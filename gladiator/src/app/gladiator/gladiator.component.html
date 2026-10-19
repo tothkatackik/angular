@@ -1,0 +1,9 @@
+<div class="gladiator" (click)="clicky()" [class.keret]="inArena" [class.dying]="gladiator.hp<=0">
+    <p>{{gladiator.id}}</p>
+    <p>{{gladiator.nev}}</p>
+    <p>{{gladiator.hp}}</p>
+    <p>{{gladiator.tamadas}}</p>
+    @if (gladiator.hp<=0) {
+        <span (click)="caesar($event, true)">Like and subscribe</span> vs <span (click)="caesar($event, false)">Don't like and skin alive</span>
+    }
+</div>

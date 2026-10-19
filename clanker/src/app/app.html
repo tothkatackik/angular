@@ -1,0 +1,6 @@
+<input type="button" [value]="kapcs?'gyereideclanker':'oldmegmagadclanker'" (click)="gombFelirat()">
+
+@if (!kapcs) {
+  <input type="button" value="Etetés" (click)="etet()">
+  <app-keebo [olaj]="etetes"></app-keebo>
+}

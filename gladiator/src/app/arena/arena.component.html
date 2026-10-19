@@ -1,0 +1,4 @@
+<h2>ooooooooooooooooooooo arena</h2>
+@for (g of fighters; track g.id) {
+    <app-gladiator [gladiator]="g" [inArena]="true" (click)="gyogyit(g)" (caesarsChoice)="eletbenMarad($event)"/>
+}

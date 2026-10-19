@@ -1,0 +1,10 @@
+<h1>Colosseum (dont let narancia in)</h1>
+
+@if (chosen.length===2) {
+    <app-arena [fighters]="chosen"/>
+} @else {
+    @for (g of gladiators; track g.id) {
+        <app-gladiator [gladiator]="g" [inArena]="false"
+        (clickyticky)="choose($event)"/>
+    }
+}
