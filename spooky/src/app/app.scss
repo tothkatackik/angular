@@ -1,0 +1,23 @@
+p {
+    font-size: 24px;
+    &.halloween {
+        padding: 20px;
+        border: 1px dashed indigo;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+}
+
+.retteges {
+    padding: 20px;
+    color: rgb(214, 57, 0);
+    border: 1px dashed orange;
+    box-shadow: inset 10px 10px 20px #ff4500;
+    background-color: #ff771c;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyFrames fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1 ;}
+}

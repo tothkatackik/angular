@@ -1,0 +1,9 @@
+<h2>Konyha konyha gilice</h2>
+@for (o of osszetevok; track $index) {
+    <div appUstbeDobas appSzemmelVeres>
+        <p>{{o.id}}</p>
+        <p>{{o.titkositott?"🔒 Retkes muglik nem láthatják":"🔓 Retkes muglik is láthatják"}}</p>
+        <p>{{o.nev | titkosito:o.titkositott}}</p>
+        <p>{{o.varazsero | varazsero}}</p>
+    </div>
+}

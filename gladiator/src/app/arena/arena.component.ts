@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, SimpleChange } from '@angular/core';
 import { eredmeny, Gladiator } from '../gladiator/gladiator.model';
 import { GladiatorComponent } from '../gladiator/gladiator.component';
 
@@ -15,6 +15,7 @@ export class ArenaComponent {
   @Output() harceredmeny = new EventEmitter<eredmeny>();
 
   timer:any;
+  csata:boolean=true;
 
   constructor(private readonly chr:ChangeDetectorRef) {}
 
@@ -22,6 +23,10 @@ export class ArenaComponent {
     this.timer=setInterval(()=>{
       this.fight()
     }, 1000);
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.timer);
   }
 
   random(a:number, b:number) {
@@ -43,7 +48,9 @@ export class ArenaComponent {
     if (this.fighters[s].hp>0) {
       attack = this.random(0, this.fighters[s].tamadas);
       this.fighters[f] = {...this.fighters[f], hp:this.fighters[f].hp-=attack}
-    } else {
+    }
+    if (this.fighters.some(x => x.hp <= 0)) {
+      this.csata = false
       clearInterval(this.timer);
     }
     this.chr.detectChanges();
@@ -58,7 +65,13 @@ export class ArenaComponent {
   }
 
   gyogyit(g:Gladiator) {
-    g.hp++;
-    if (g.hp>=100) g.hp=100;
+    if (this.csata) {
+      g.hp++;
+      if (g.hp>=100) g.hp=100;
+    }
+  }
+
+  ngOnChanges(change:SimpleChange) {
+    console.log(change);
   }
 }

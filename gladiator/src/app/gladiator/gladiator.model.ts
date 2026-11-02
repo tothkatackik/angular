@@ -3,6 +3,9 @@ export interface Gladiator {
     nev: string,
     hp: number,
     tamadas: number
+    maxHP:number,
+    gyozelmekSzama:number,
+    legjobb:boolean
 }
 
 export interface eredmeny {

@@ -1,8 +1,12 @@
 <h1>Colosseum (dont let narancia in)</h1>
 
 @if (chosen.length===2) {
-    <app-arena [fighters]="chosen"/>
+    <app-arena [fighters]="chosen" (harceredmeny)="eredmenyhirdetes($event)"/>
 } @else {
+    <input type="text" [(ngModel)]="nev" placeholder="Név">
+    <input type="number" [(ngModel)]="maxHP" placeholder="Max HP">
+    <input type="number" [(ngModel)]="tamadas" placeholder="Támadás">
+    <input type="button" value="Új gladiátor" (click)="newFighter()">
     @for (g of gladiators; track g.id) {
         <app-gladiator [gladiator]="g" [inArena]="false"
         (clickyticky)="choose($event)"/>

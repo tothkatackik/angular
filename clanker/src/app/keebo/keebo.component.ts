@@ -30,8 +30,8 @@ export class KeeboComponent {
   constructor(private ref:ChangeDetectorRef) {
     console.log("1. uhhh fut a constructor");
   }
-
-  ngOnChanges(changes: SimpleChange) {
+  
+  ngOnChanges(changes:SimpleChange) {
     console.log("2. ngOnChanges: inputtttttt");
     console.log(changes);
     this.energiaszint+=20;

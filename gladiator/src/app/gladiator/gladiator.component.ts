@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChange } from '@angular/core';
 import { Gladiator } from './gladiator.model';
 
 @Component({
@@ -23,5 +23,9 @@ export class GladiatorComponent {
   {
     event.stopPropagation();
     this.caesarsChoice.emit(choice);
+  }
+
+  ngOnChanges(change:SimpleChange) {
+    console.log(change);
   }
 }
