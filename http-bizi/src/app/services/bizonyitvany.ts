@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Bizi } from '../models/bizonyitvany.model';
+import { Bizi, BiziPayload } from '../models/bizonyitvany.model';
 
 @Injectable({
     providedIn: "root"
@@ -15,7 +15,7 @@ export class Bizonyitvany {
     delete(id:number): Observable<void> {
         return this.http.delete<void>(`${this.apiURL}/${id}`);
     }
-    addBizonyitvany({certificate_name, serial_number, issued_at}): Observable<void> {
+    addBizonyitvany(data: BiziPayload): Observable<void> {
         return this.http.post<void>(this.apiURL, data);
     }
 }

@@ -17,7 +17,7 @@ export class BeszurasComponent {
 
   protected certificate_name=signal<string>("");
   protected serial_number=signal<number>(123456);
-  protected issued_at=signal<Date|null>(null);
+  protected issued_at=signal<Date>(new Date());
 
   insert() {
     this.bizService.addBizonyitvany({certificate_name: this.certificate_name(), serial_number: this.serial_number(),issued_at: this.issued_at()}).subscribe({
