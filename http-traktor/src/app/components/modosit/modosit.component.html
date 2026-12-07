@@ -1,0 +1,12 @@
+<form>
+    <label for="vin">Alvázszám: </label>
+    <input type="text" name="vin" id="vin" value="haha6753225" [(ngModel)]="vin">
+    <br>
+    <label for="model">Modell: </label>
+    <input type="text" name="model" id="model" value="Szarvas Jancsi" [(ngModel)]="model">
+    <br>
+    <label for="purchase_date">Vásárlás dátuma: </label>
+    <input type="text" name="purchase_date" id="purchase_date" value="2026-06-07" [(ngModel)]="purchase_date.toString">
+    <br>
+    <input type="submit" value="Submit" (click)="beszur()">
+</form>
